@@ -41,7 +41,7 @@ _git can store your username and can work with some password managers/keychain m
 
 * Update apps I got with `apt-get`?
 
-apt-get works by storing minimal information (index) about what is available in its repo locally on your computer.  This means you will always want to update that index and **then** run the update.
+apt-get works by storing minimal information (index) about what is available in its repo locally on your computer.  This means you will always want to update that index and **then** run the update or you won't be getting the latest and greatest.
 
 * Update apps I got with `homebrew`?
 

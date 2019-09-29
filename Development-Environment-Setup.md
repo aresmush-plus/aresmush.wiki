@@ -26,7 +26,7 @@ _normally you might use a web console to get onto the host machine to do things 
 _there might be instances in which some things cannot be pulled onto the server through other means, such as using git or the web portal.  In these cases, **rsync** is a great command line tool to get the job done_
 
 * Native Copy/pasta\
-_a lot of people want to use the shortcuts for copying and pasting that they normally use in the rest of their OS, which can usually be turned on in most terminal apps (what you use to access the command line)_
+_a lot of people want to use the shortcuts for copying and pasting that they normally use in the rest of their OS, which can usually be turned on in the settings/preferences of most terminal apps (what you use to access the command line)_
 
 * Sudoing all the time\
 _never change this for the server, but if you're sick of having to put in a password every single time you use `sudo` on your own machine, you might want to change the timeout settings so that after initially entering it in for a command, it will wait longer to require you to enter it again_

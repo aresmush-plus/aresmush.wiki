@@ -36,3 +36,11 @@ _when using `man <command>` is too overwhelming, **tldr** is a great command lin
 
 * Sick of entering in your Github username and password every time you want to push up a change?\
 _git can store your username and can work with some password managers/keychain managers so that you no longer have to do this every time, but may only authorize it once for a period of time before needing to reauthorize (such as when you restart your computer)_
+
+# How do I...
+
+* Update apps I got with `apt-get`?
+apt-get works by storing minimal information (index) about what is available in its repo locally on your computer.  This means you will always want to update that index and **then** run the update.
+
+* Update apps I got with `homebrew`?
+

@@ -14,7 +14,7 @@ _this is not a full development environment setup, but the minimal setup require
 TBD
 
 # Linux
-TBC
+TBD
 
 # Optional Apps & Settings
 You might find installing some of these apps and/or changing the following settings will make your life easier.

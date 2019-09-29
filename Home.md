@@ -3,6 +3,8 @@ Welcome to the aresmush wiki for Lacunae.
 We're keeping some stuff here for reference.
 
 # Development Environment Setup
+## Why
+It's not recommended to make direct changes to a live game regardless of using a fork or not.  This leads to increased downtime, more difficult recoveries, and more.  Typical development takes the 
 The development environment setups are not user friendly and never will be, but you can get more friendly with them over time.  We've chosen environments that change as little as possible between the different OSes (Windows, MAC, and Ubuntu \[our flavor of linux\]).  While this cannot eliminate all surprises, it does mean for less surprises when your changes go live.  It also means the community of developers are better setup to help each other and build common knowledge.
 
 These environments and tools will be daunting at first, but do not be afraid to mess up and ask for help.  It's the best way to learn and grow more confident. :)

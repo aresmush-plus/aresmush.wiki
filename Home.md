@@ -23,3 +23,4 @@ This will run a simulation (virtualization) of our linux flavor on Windows, so u
 
 * pulling new tags from upstream - `git fetch upstream "refs/tags/*:refs/tags/*"`
 * add remote for upstream - `git remote add <.git url>`
+* update fork (merge style) - `git pull upstream master`

@@ -40,6 +40,7 @@ _git can store your username and can work with some password managers/keychain m
 # How do I...
 
 * Update apps I got with `apt-get`?
+
 apt-get works by storing minimal information (index) about what is available in its repo locally on your computer.  This means you will always want to update that index and **then** run the update.
 
 * Update apps I got with `homebrew`?

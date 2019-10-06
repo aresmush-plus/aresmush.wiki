@@ -14,7 +14,11 @@ This setup will provide the bare bones of what is required to update the game wi
     2. When the installation is successfully complete, you should see something like this:\
 \
 [[/assets/images/dev_env_setup/windows/windows-WSL-install-complete.png||WSL Install Complete]]
+
 2. Get your linux in shape by looking at [Update and Upgrade for Ubuntu](#Update-and-Upgrade-for-Ubuntu)!  This will grab any updates for your Ubuntu and the apps already installed on it.
+
+    1. Install [Homebrew for Linux](#install-homebrew-for-linux)
+    
 
 ## macOS
 TBD
@@ -50,3 +54,20 @@ _Update the index_ - `sudo apt update`
 
 _Upgrade everything that's already installed_ - `sudo apt upgrade`
 </details>
+
+
+<details>
+  <summary<b><a name="install-homebrew-for-linux"></a>Install Homebrew for Linux</b></summary>
+
+\
+Ubuntu has a native package manager called `apt` that allows you to install apps, but sometimes it doesn't have the most up to date and sometimes it does.  Homebrew is an easy to use package manager for macOS and Linux that will download and install apps for you with a single command.
+
+1. Install [Homebrew](https://docs.brew.sh/Homebrew-on-Linux):  `sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"`\
+_brew will tell you to do some stuff at the end of the installation.  After you do l the things it says, proceed to the next step_
+2.  Add these lines to the end of `~/.bash_profile` with the `nano` command line text-editor app:
+    1.  `nano ~/.bash_profile`
+    2.  Scroll down to the bottom with the arrow keys.
+    3.  Paste in the following lines:\
+    `export MANPATH="/home/linuxbrew/.linuxbrew/share/man:${MANPATH}"`\
+    `export INFOPATH="/home/linuxbrew/.linuxbrew/share/info:${INFOPATH}"`
+    4.  `Ctrl+x` to exit.  When prompted to save the modified buffer, `y` then `enter` (this just means would you like to save your changes)

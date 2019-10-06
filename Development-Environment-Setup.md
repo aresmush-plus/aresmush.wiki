@@ -14,6 +14,8 @@ This setup will provide the bare bones of what is required to update the game wi
     2. When the installation is successfully complete, you should see something like this:\
 \
 [[/assets/images/dev_env_setup/windows/windows-WSL-install-complete.png||WSL Install Complete]]
+2. Get your linux in shape by looking at [Update and Upgrade for Ubuntu](#Update-and-Upgrade-for-Ubuntu)!  This will grab any updates for your Ubuntu and the apps already installed on it.
+
 ## macOS
 TBD
 
@@ -33,3 +35,18 @@ TBD
 
 ## Linux
 TBD
+
+----
+
+# How to do...
+
+<details>
+  <summary><b><a name="update-and-upgrade-for-ubuntu"></a>Update and Upgrade for Ubuntu</b></summary>
+
+\
+Ubuntu needs to update the apps and versions of those apps it knows about (update it's index) before it can upgrade and get the latest, so you will always need to run two commands.
+
+_Update the index_ - `sudo apt update`
+
+_Upgrade everything that's already installed_ - `sudo apt upgrade`
+</details>

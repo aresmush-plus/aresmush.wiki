@@ -48,7 +48,7 @@ TBD
   <summary><b><a name="update-and-upgrade-for-ubuntu"></a>Update and Upgrade for Ubuntu</b></summary>
 
 \
-Ubuntu needs to update the apps and versions of those apps it knows about (update it's index) before it can upgrade and get the latest, so you will always need to run two commands.
+Ubuntu needs to update the apps and versions of those apps it knows about (update i's index) before it can upgrade and get the latest, so you will always need to run two commands.
 
 _Update the index_ - `sudo apt update`
 
@@ -63,7 +63,7 @@ _Upgrade everything that's already installed_ - `sudo apt upgrade`
 Ubuntu has a native package manager called `apt`/`apt-get` that allows you to install apps, but sometimes it doesn't have the most up to date and sometimes it does.  Homebrew is an easy to use package manager for macOS and Linux that will download and install apps for you with a single command.
 
 1. Install [Homebrew](https://docs.brew.sh/Homebrew-on-Linux):  `sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"`\
-_brew will tell you to do some stuff at the end of the installation.  After you do l the things it says, proceed to the next step_
+_brew will tell you to do some stuff at the end of the installation.  After you do the things it says, proceed to the next step_
 2.  Add these lines to the end of `~/.bash_profile` with the `nano` command line text-editor app:
     1.  `nano ~/.bash_profile`
     2.  Scroll down to the bottom with the arrow keys.

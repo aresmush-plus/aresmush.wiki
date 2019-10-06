@@ -1,4 +1,5 @@
-_this is not a full development environment setup, but the minimal setup required to update a game with a fork_
+_this is not a full development environment setup, but the minimal setup required to update a game with a fork\
+keep in mind that development environment setups take some work to get up and running, but you only have to do it once_
 
 # Minimal
 This setup will provide the bare bones of what is required to update the game with a fork.

@@ -57,7 +57,7 @@ _Upgrade everything that's already installed_ - `sudo apt upgrade`
 
 
 <details>
-  <summary<b><a name="install-homebrew-for-linux"></a>Install Homebrew for Linux</b></summary>
+  <summary><b><a name="install-homebrew-for-linux"></a>Install Homebrew for Linux</b></summary>
 
 \
 Ubuntu has a native package manager called `apt`/`apt-get` that allows you to install apps, but sometimes it doesn't have the most up to date and sometimes it does.  Homebrew is an easy to use package manager for macOS and Linux that will download and install apps for you with a single command.

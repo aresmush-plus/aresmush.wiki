@@ -1,5 +1,10 @@
-# Introduction
-In order to update Ares, we need to pull the changes down from the official `upstream` repositories into our forked repositories.
+# Overview
+
+In order to update Ares, we need to pull the changes down from the official `upstream` repositories into our forked repositories.  Later, when the upgrade is kicked off from the web portal, Ares will pull down the new code from our forked repositories, and we will need to restart the server.  The only thing that differs from a normal upgrade is that normally, Ares can expect there to be no merge conflicts, so it does everything automatically straight from the upstream repositories.
+
+----
+
+# Introduction to Updating Forks
 
 When updating a fork, git will bring down the new code locally and attempt to merge the changes into our repositories.  If we have changes that don't exist upstream, git will try to merge the changes automatically, but sometimes, it doesn't have enough information to do that safely, and this is when a merge conflict occurs.  We will have to resolve these merge conflicts ourselves, manually, by choosing what we want from the conflicting code.
 
@@ -34,9 +39,11 @@ Also, if you don't want to have to enter in your password over and over again ea
 8. Finally, do steps 3-7 for the web-portal, but first travel to your local git repository/clone by typing `cd ~/ares-webportal`
 
 # Resolving Merge Conflicts
+
 This is best learned by shadowing someone (even multiple times if necessary), or having someone walk you through it over shared screens.  Sometimes it might require knowing our changes more intimately.  It's pretty normal on coding projects for one coder to ask another coder to handle merges around their own code, but the changes we have right now are easy enough to walk someone through and hand-off total responsibility.
 
 # Rolling Back
+
 Git just keeps track of changes and allows us to go back to a specific change in the history of changes for our code, but only for things that git tracks.  This is what makes git super powerful when things go wrong.  **All** setups for Ares require manually taking control of git to perform rollbacks.
 
 TBD

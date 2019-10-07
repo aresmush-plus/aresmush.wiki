@@ -28,6 +28,8 @@ This setup will provide the bare bones of what is required to update the game wi
 
 6. [Configure git](#configure-git)
 
+7. [Configure ssh](#configure-ssh) so that you can connect to the host machine from your terminal app using a command like `ssh lacunae`
+
 ## macOS
 TBD
 
@@ -111,20 +113,47 @@ To start out, we will do all of our work in `%USERPROFILE%/Documents/git` which,
 3. `cd <the-path-given-to-you-by-step-2>` to change your directory (aka: travel to that directory)
 4. `mkdir -p git/lacunae` to make the `git` directory and the `lacunae` sub-directory we will be cloning the fork repositories into
 5. `cd git/lacunae` to go to the `lacunae` directory/folder we just created
-6. `git clone https://github.com/fuzzyweapon/aresmush.git` to clone down the `aresmush` repository
-7. `git clone https://github.com/fuzzyweapon/ares-webportal.git` to grab the `ares-webportal` repository
-8. `cd aresmush && git remote add upstream https://github.com/AresMUSH/aresmush.git && cd ..` to add a remote called upstream to the aresmush local repository.  This allows you to grab new changes for this repository in the future.
-9. `cd ares-webportal && git remote add upstream https://github.com/AresMUSH/ares-webportal.git && cd ..` to add the upstream remote for the web-portal's local repository (aka repo on your machine).  Again, this allows you to grab new changes, but for the web-portal instead.
-10. `git --global config user.name "<whatever you want>"` to setup what shows up for any changes, updates, etc.  For instance, it's best to use your real name, but you could use a moniker like `fuzzyweapon` instead.
-11. `git --global config user.email "<email used for github account>` to setup which account commits, changes, etc, git will use.  This must match the email you used for your github account.
-12. To access the machine (aka droplet in our case) that the server and web-portal is hosted on, it's safest to use ssh from your Ubuntu terminal app.  We're going to configure things so all you have to do is type `ssh lacunae` and you'll be taken straight in without a password.  Doing this and turning off passwords to login is the safest way to login and keep the server safe.
-13. `cd ..` until the bar to the left shows you are in the directory that contains `Documents`, aka your `%USERPROFILE%`
-14. `mkdir .ssh`
-15. `cd .ssh && pwd` to go to the `.ssh` directory and print out the current path.  Save this path for later, label it as the `WINDOWS SSH DIRECTORY` as we will use that terminology later to refer to it.  We will backup your keys in this location in case you have to ever upgrade a major version of Ubuntu (which destroys and recreates the linux file system).
-16. `cd ~` to go back to your user home directory for Ubuntu.
-17. `mkdir .ssh && chmod 700 .ssh` to make the `.ssh` directory and then give it the right permissions.
-18. `ssh-keygen -t rsa -b 4096 -C "<your email address>"` to generate a new ssh key pair (public and private) into the `~/.ssh` directory.
-19. `cd ~/.ssh && chmod 600 id_rsa && chmod 644 id_rsa.pub` to go to the `.ssh` directory and set the correct file permissions for the two keys that were just generated (only necessary if you are moving backed up keys into Ubuntu.  These permissions should be set correctly if you generated them with `ssh-keygen`.
-20. `cp ~/.ssh/id_rsa* <WINDOWS SSH DIRECTORY from step 15>` to backup your existing keys to your Windows file system so that you save yourself some trouble.
-21. `cat ~/.ssh/id_rsa.pub` to print out the public key to the terminal app.  You will need to put this into github if you wish to use ssh (instead of https) for git interactions with github (pushing changes, getting changes, etc).  You will need to put this on the host machine if you want to ssh into that machine, which is what we're trying to do now.
+</details>
+
+
+<details>  <summary><b><a name="clone-forks"></a>Clone forked repositories</b></summary>
+
+\
+1. `git clone https://github.com/fuzzyweapon/aresmush.git` to clone down the `aresmush` repository
+2. `git clone https://github.com/fuzzyweapon/ares-webportal.git` to grab the `ares-webportal` repository
+3. `cd aresmush && git remote add upstream https://github.com/AresMUSH/aresmush.git && cd ..` to add a remote called upstream to the aresmush local repository.  This allows you to grab new changes for this repository in the future.
+4. `cd ares-webportal && git remote add upstream https://github.com/AresMUSH/ares-webportal.git && cd ..` to add the upstream remote for the web-portal's local repository (aka repo on your machine).  Again, this allows you to grab new changes, but for the web-portal instead.
+</details>
+
+
+<details>  <summary><b><a name="configure-git"></a>Configure Git</b></summary>
+
+\
+_When you make changes and record them with git (commit them), git attaches a name to that commit, and needs an email that is associated with the service you will be using to host the repository.  We host ours on https://www.github.com, so go ahead and head there to create an account if you'd like to be able to upgrade the MUSH or web-portal.
+
+1.  Create an account at https://www.github.com
+
+2. `git --global config user.name "<whatever you want>"` to setup what shows up for any changes, updates, etc.  For instance, it's convention and best to use your real name, but you could use a moniker like `fuzzyweapon` instead if you are uncomfortable with that.
+
+3. `git --global config user.email "<email used for github account>` to setup which account commits, changes, etc, git will use.  This must match the email you used for your github account in step 1.
+
+4. `git config --global core.autocrlf true`\
+Windows and *nix systems (macOS, Ubuntu, etc) use different line ending special characters to break up lines (line breaks).  In Windows these are called CRLF.  In the other systems it is called LF, and since we deploy and run our server on linux systems, we should make sure that we commit LF files.  This setting means that when you open stuff in your Windows editors, they will have CRLF and display correctly in your Windows based editor, but when they are committed, git will automatically convert the line endings to LF for you.  You might even see a warning about it after setting this, but this is not a bad warning!
+</details>
+
+
+<details>  <summary><b><a name="configure-ssh"></a>Configure SSH</b></summary>
+
+\
+_To access the machine (aka droplet in our case) that the server and web-portal is hosted on, it's safest to use ssh from your Ubuntu terminal app.  We're going to configure things so all you have to do is type `ssh lacunae` and you'll be taken straight in without a password.  Doing this and turning off passwords to login is the safest way to login and keep the server safe._
+
+1. `cd ..` until the bar to the left shows you are in the directory that contains `Documents`, aka your `%USERPROFILE%`
+2. `mkdir .ssh`
+3. `cd .ssh && pwd` to go to the `.ssh` directory and print out the current path.  Save this path for later, label it as the `WINDOWS SSH DIRECTORY` as we will use that terminology later to refer to it.  We will backup your keys in this location in case you have to ever upgrade a major version of Ubuntu (which destroys and recreates the linux file system).
+4. `cd ~` to go back to your user home directory for Ubuntu.
+5. `mkdir .ssh && chmod 700 .ssh` to make the `.ssh` directory and then give it the right permissions.
+6. `ssh-keygen -t rsa -b 4096 -C "<your email address>"` to generate a new ssh key pair (public and private) into the `~/.ssh` directory.
+7. `cd ~/.ssh && chmod 600 id_rsa && chmod 644 id_rsa.pub` to go to the `.ssh` directory and set the correct file permissions for the two keys that were just generated (only necessary if you are moving backed up keys into Ubuntu.  These permissions should be set correctly if you generated them with `ssh-keygen`.
+8. `cp ~/.ssh/id_rsa* <WINDOWS SSH DIRECTORY from step 15>` to backup your existing keys to your Windows file system so that you save yourself some trouble.
+9. `cat ~/.ssh/id_rsa.pub` to print out the public key to the terminal app.  You will need to put this into github if you wish to use ssh (instead of https) for git interactions with github (pushing changes, getting changes, etc).  You will need to put this on the host machine if you want to ssh into that machine, which is what we're trying to do now.
 </details>

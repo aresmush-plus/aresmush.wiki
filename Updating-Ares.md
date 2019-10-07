@@ -20,7 +20,8 @@ I always add into the body of these commit messages something like, "Upgrade to 
 
 6. To save and commit the change from `vim` type `:wq` (`:w` saves, `:q` quits, and `vim` allows you to combine commands together to do things quickly.)
 
-7. Now, let's push up these changes to github, so that when when we kick off the upgrade from the web-portal, Ares can pull down the changes to the host machine.
+7. Now, let's push up these changes to github, so that when when we kick off the upgrade from the web-portal, Ares can pull down the changes to the host machine: `git push`\
+_you will probably have to authenticate the push and github.com will check to see if you have the right permissions to push changes to our repos.  You won't initially have this, but don't sweat it, it only takes Monkey a second to give it to you and that never has to be done again_
 
 8. Finally, do steps 3-7 for the web-portal, but first travel to your local git repository/clone by typing `cd ~/ares-webportal`
 

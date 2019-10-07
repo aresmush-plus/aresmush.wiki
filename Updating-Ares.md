@@ -6,7 +6,23 @@ When updating a fork, git will bring down the new code locally and attempt to me
 This can be done with a simple text editor, but is much easier to do with specialized software that shows the changes from upstream on one side, the state of our code on the other, and the resulting merged code in the center).  Different software handles this differently and often helps by highlighting changes, but it's almost always faster and less error prone to use software than any other means.
 
 # Simple Upgrades
-TBD
+1. Open your Ubunutu terminal by searching for `Ubuntu` from your start menu.
+
+2. At the command line prompt, `cd ~/lacunae/aresmush`
+
+3. `git pull upstream master` will fetch upstream changes from the upstream master and attempt to merge them into our master branch.
+
+4. If there's no merge conflict, it will do a fast-forward merge and will pop you into a command line text editor called `vim` to edit the commit message.  Press `i` to get into _insert_ mode in `vim`.  This is like a way to edit like you can in `nano`.\
+\
+I always add into the body of these commit messages something like, "Upgrade to Ares v64" for context in case the merge goes bad, the release is bad, or what have you.  It makes it easier to tell what you should undo/rollback.
+
+5. Press `esc` to get out of _insert_ mode so that you can give `vim` commands.
+
+6. To save and commit the change from `vim` type `:wq` (`:w` saves, `:q` quits, and `vim` allows you to combine commands together to do things quickly.)
+
+7. Now, let's push up these changes to github, so that when when we kick off the upgrade from the web-portal, Ares can pull down the changes to the host machine.
+
+8. Finally, do steps 3-7 for the web-portal, but first travel to your local git repository/clone by typing `cd ~/ares-webportal`
 
 # Resolving Merge Conflicts
 TBD

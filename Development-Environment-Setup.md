@@ -20,7 +20,7 @@ This setup will provide the bare bones of what is required to update the game wi
     1. Install [Homebrew for Linux](#install-homebrew-for-linux)
     2. Install latest `git` to work with repositories: `brew install git`
 
-3. Let's make it so you can copy/paste in the command line app using `Ctrl+Shift+C`/`Ctrl+Shift+V`    
+3. Let's [make it so you can copy/paste in the default command line app](#enable-copy-paste-wsl) using `Ctrl+Shift+C`/`Ctrl+Shift+V`
 
 ## macOS
 TBD

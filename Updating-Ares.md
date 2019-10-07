@@ -29,4 +29,9 @@ Also, if you don't want to have to enter in your password over and over again ea
 8. Finally, do steps 3-7 for the web-portal, but first travel to your local git repository/clone by typing `cd ~/ares-webportal`
 
 # Resolving Merge Conflicts
+This is best learned by shadowing someone (even multiple times if necessary), or having someone walk you through it over shared screens.  Sometimes it might require knowing our changes more intimately.  It's pretty normal on coding projects for one coder to ask another coder to handle merges around their own code, but the changes we have right now are easy enough to walk someone through and hand-off total responsibility.
+
+# Rolling Back
+Git just keeps track of changes and allows us to go back to a specific change in the history of changes for our code, but only for things that git tracks.  This is what makes git super powerful when things go wrong.  **All** setups for Ares require manually taking control of git to perform rollbacks.
+
 TBD

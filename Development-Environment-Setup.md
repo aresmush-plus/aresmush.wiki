@@ -18,7 +18,9 @@ This setup will provide the bare bones of what is required to update the game wi
 2. Get your linux in shape by looking at [Update and Upgrade for Ubuntu](#Update-and-Upgrade-for-Ubuntu)!  This will grab any updates for your Ubuntu and the apps already installed on it.
 
     1. Install [Homebrew for Linux](#install-homebrew-for-linux)
-    
+    2. Install latest `git` to work with repositories: `brew install git`
+
+3. Let's make it so you can copy/paste in the command line app using `Ctrl+Shift+C`/`Ctrl+Shift+V`    
 
 ## macOS
 TBD
@@ -73,3 +75,12 @@ _brew will tell you to do some stuff at the end of the installation.  After you 
     4.  `Ctrl+x` to exit.  When prompted to save the modified buffer, `y` then `enter` (this just means would you like to save your changes)
     5.  Install some things that Homebrew needs:\
     `sudo apt-get --assume-yes install build-essential curl file`
+</details>
+
+
+<details>
+  <summary><b><a name="enable-copy-paste-wsl"></a>Enable Copy/Paste in WSL default app...</b></summary>
+
+\
+You might have to do this for _Defaults_, not just _Properties_ as the [instructions](https://www.howtogeek.com/353200/how-to-enable-copy-and-paste-keyboard-shortcuts-in-windows-10s-bash-shell/) indicate.
+</details>

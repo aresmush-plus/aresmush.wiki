@@ -111,9 +111,11 @@ To start out, we will do all of our work in `%USERPROFILE%/Documents/git` which,
 \
     `wslpath <ctrl+shift+v to paste the full Windows style path in your clipboard>`
 3. `cd <the-path-given-to-you-by-step-2>` to change your directory (aka: travel to that directory)
-4. `mkdir -p git/lacunae` to make the `git` directory and the `lacunae` sub-directory we will be cloning the fork repositories into
-5. `cd git/lacunae` to go to the `lacunae` directory/folder we just created
+4. `ln -s $(pwd) ~/windows_home` to create a symbolic link (aka symlink) to your Windows 'home' directory in your linux home directory (`~`) so later you can get there easily.  It's like a fancy Windows shortcut, but we won't go over what you can do with that here.
+5. `mkdir -p git/lacunae` to make the `git` directory and the `lacunae` sub-directory we will be cloning the fork repositories into
+6. `cd git/lacunae` to go to the `lacunae` directory/folder we just created
 </details>
+7. `ln -s $(pwd) ~/lacunae` to create a symlink to your Windows git files in your linux home directory.
 
 
 <details>  <summary><b><a name="clone-forks"></a>Clone forked repositories</b></summary>
@@ -147,7 +149,7 @@ Windows and *nix systems (macOS, Ubuntu, etc) use different line ending special 
 \
 _To access the machine (aka droplet in our case) that the server and web-portal is hosted on, it's safest to use ssh from your Ubuntu terminal app.  We're going to configure things so all you have to do is type `ssh lacunae` and you'll be taken straight in without a password.  Doing this and turning off passwords to login is the safest way to login and keep the server safe._
 
-1. `cd ..` until the bar to the left shows you are in the directory that contains `Documents`, aka your `%USERPROFILE%`
+1. `cd ~/windows_home`
 2. `mkdir .ssh`
 3. `cd .ssh && pwd` to go to the `.ssh` directory and print out the current path.  Save this path for later, label it as the `WINDOWS SSH DIRECTORY` as we will use that terminology later to refer to it.  We will backup your keys in this location in case you have to ever upgrade a major version of Ubuntu (which destroys and recreates the linux file system).
 4. `cd ~` to go back to your user home directory for Ubuntu.

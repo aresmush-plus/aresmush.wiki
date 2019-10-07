@@ -6,6 +6,11 @@ When updating a fork, git will bring down the new code locally and attempt to me
 This can be done with a simple text editor, but is much easier to do with specialized software that shows the changes from upstream on one side, the state of our code on the other, and the resulting merged code in the center).  Different software handles this differently and often helps by highlighting changes, but it's almost always faster and less error prone to use software than any other means.
 
 # Simple Upgrades
+Simple upgrades pretty much amount to two key commands run in the local repos (clones) for the MUSH and the Web-Portal:  `git pull upstream master` & `git push`
+
+Below we detail how to do this step by step.
+
+## Steps
 1. Open your Ubunutu terminal by searching for `Ubuntu` from your start menu.
 
 2. At the command line prompt, `cd ~/lacunae/aresmush`

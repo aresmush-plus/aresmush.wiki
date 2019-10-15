@@ -189,6 +189,6 @@ _If you have a WSL setup, install Meld for Windows, **not** linux._
 [diff]
         tool = meld
 [mergetool "meld"]
-        path = /mnt/c/Program\ Files\ \(x86\)/Meld/Meld.exe
+        path = /mnt/c/Program\\ Files\\ \\(x86\\)/Meld/Meld.exe
 ```
 </details>

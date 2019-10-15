@@ -123,7 +123,7 @@ To start out, we will do all of our work in `%USERPROFILE%/Documents/git` which,
 <details>  <summary><b><a name="clone-forks"></a>Clone forked repositories</b></summary>
 
 \
-When we work on the code, we work on it on our machine (in our local repository), then push it up to github to our Github repository (a repository is just a name for what stores the code, and a fork is a type of repository that was made from another repository and allows us to get updates and push contributions to the main Ares repositories).  This gives us a buffer against mistakes and makes sure that if our computer gets compromised, we've still got a central backup.  It also allows multiple people to work on the same code without worrying about stomping on each other's changes because git helps with that.
+When we work on the code, we work on it on our machine (in our local repository), then push it up to github to our Github repository (a repository is just a name for what stores the code.  A fork is a type of repository that was made from another repository and allows us to get updates and push contributions to the main Ares repositories.  Using version control in general gives us a buffer against mistakes and makes sure that if our computer gets compromised, we've still got a central backup.  It also allows multiple people to work on the same code without worrying about stomping on each other's changes because git helps with that.
 
 When the game updates, it will pull down the code from our github repository (the fork) onto the machine that we host the game on (in the case of Lacunae, this is a Digital Ocean droplet).  If you want to learn more about upgrading, you can find a comprehensive explanation in the upgrade documentation.
 

@@ -184,11 +184,29 @@ _If you have a WSL setup, install Meld for Windows, **not** linux._
   1. In WSL: `git config --global -e` to edit your git config.
   2. Copy/paste the following into the bottom of the file (remember you can use `ctrl+shift+v` to paste when using the default terminal app):
 ```
+# ------------------ M E R G E -------------------------
+
 [merge]
-        tool = meld
-[diff]
-        tool = meld
+    tool = meld
+
 [mergetool "meld"]
-        path = /mnt/c/Program\\ Files\\ \\(x86\\)/Meld/Meld.exe
+    path = /mnt/c/Program\\ Files\\ \\(x86\\)/Meld/Meld.exe
+    cmd = meld --auto-merge \"$LOCAL\" \"$BASE\" \"$REMOTE\" --output \"$MERGED\" --label \"MERGE (REMOTE BASE MY)\"
+    trustExitCode = false
+
+[mergetool]
+    # don't ask if we want to skip merge
+    prompt = false
+
+# ------------------ D I F F -------------------------
+
+[diff]
+    tool = meld
+    guitool = meld
+
+[difftool "meld"]
+    path = /mnt/c/Program\\ Files\\ \\(x86\\)/Meld/Meld.exe
+    cmd = meld \"$LOCAL\" \"$REMOTE\" --label \"DIFF (ORIGINAL MY)\"
+    trustExitCode = false
 ```
 </details>

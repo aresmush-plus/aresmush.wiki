@@ -30,6 +30,8 @@ This setup will provide the bare bones of what is required to update the game wi
 
 7. [Configure ssh](#configure-ssh) so that you can connect to the host machine from your terminal app using a command like `ssh lacunae`
 
+8. [Install Meld](#install-a-diffing-application-for-merge-conflicts) to deal with merge conflicts.
+
 ## macOS
 TBD
 
@@ -114,24 +116,31 @@ To start out, we will do all of our work in `%USERPROFILE%/Documents/git` which,
 4. `ln -s $(pwd) ~/windows_home` to create a symbolic link (aka symlink) to your Windows 'home' directory in your linux home directory (`~`) so later you can get there easily.  It's like a fancy Windows shortcut, but we won't go over what you can do with that here.
 5. `mkdir -p git/lacunae` to make the `git` directory and the `lacunae` sub-directory we will be cloning the fork repositories into
 6. `cd git/lacunae` to go to the `lacunae` directory/folder we just created
-</details>
 7. `ln -s $(pwd) ~/lacunae` to create a symlink to your Windows git files in your linux home directory.
+</details>
 
 
 <details>  <summary><b><a name="clone-forks"></a>Clone forked repositories</b></summary>
 
 \
-1. `git clone https://github.com/fuzzyweapon/aresmush.git` to clone down the `aresmush` repository
+When we work on the code, we work on it on our machine (in our local repository), then push it up to github to our Github repository (a repository is just a name for what stores the code, and a fork is a type of repository that was made from another repository and allows us to get updates and push contributions to the main Ares repositories).  This gives us a buffer against mistakes and makes sure that if our computer gets compromised, we've still got a central backup.  It also allows multiple people to work on the same code without worrying about stomping on each other's changes because git helps with that.
+
+When the game updates, it will pull down the code from our github repository (the fork) onto the machine that we host the game on (in the case of Lacunae, this is a Digital Ocean droplet).  If you want to learn more about upgrading, you can find a comprehensive explanation in the upgrade documentation.
+
+1. To get a local repository on our machine, we _clone_ the `aresmush` Github fork/repository down to our machine:\
+`git clone https://github.com/fuzzyweapon/aresmush.git`
 2. `git clone https://github.com/fuzzyweapon/ares-webportal.git` to grab the `ares-webportal` repository
-3. `cd aresmush && git remote add upstream https://github.com/AresMUSH/aresmush.git && cd ..` to add a remote called upstream to the aresmush local repository.  This allows you to grab new changes for this repository in the future.
-4. `cd ares-webportal && git remote add upstream https://github.com/AresMUSH/ares-webportal.git && cd ..` to add the upstream remote for the web-portal's local repository (aka repo on your machine).  Again, this allows you to grab new changes, but for the web-portal instead.
+3. When cloning down a fork repository, it isn't setup to pull down changes from the upstream repository (where everyone, fork or not, gets their updates from), so we need to add what's called a remote:\
+`cd aresmush && git remote add upstream https://github.com/AresMUSH/aresmush.git && cd ..`
+4. Now let's do the same thing for our local clone of the web portal fork:\
+`cd ares-webportal && git remote add upstream https://github.com/AresMUSH/ares-webportal.git && cd ..`
 </details>
 
 
 <details>  <summary><b><a name="configure-git"></a>Configure Git</b></summary>
 
 \
-_When you make changes and record them with git (commit them), git attaches a name to that commit, and needs an email that is associated with the service you will be using to host the repository.  We host ours on https://www.github.com, so go ahead and head there to create an account if you'd like to be able to upgrade the MUSH or web-portal.
+When you make changes and record them with git (commit them), git attaches a name to that commit, and needs an email that is associated with the service you will be using to host the repository.  We host ours on https://www.github.com, so go ahead and head there to create an account if you'd like to be able to upgrade the MUSH or web-portal.
 
 1.  Create an account at https://www.github.com
 
@@ -147,7 +156,7 @@ Windows and *nix systems (macOS, Ubuntu, etc) use different line ending special 
 <details>  <summary><b><a name="configure-ssh"></a>Configure SSH</b></summary>
 
 \
-_To access the machine (aka droplet in our case) that the server and web-portal is hosted on, it's safest to use ssh from your Ubuntu terminal app.  We're going to configure things so all you have to do is type `ssh lacunae` and you'll be taken straight in without a password.  Doing this and turning off passwords to login is the safest way to login and keep the server safe._
+To access the machine (aka droplet in our case) that the server and web-portal is hosted on, it's safest to use ssh from your Ubuntu terminal app.  We're going to configure things so all you have to do is type `ssh lacunae` and you'll be taken straight in without a password.  Doing this and turning off passwords to login is the safest way to login and keep the server safe.
 
 1. `cd ~/windows_home`
 2. `mkdir .ssh`
@@ -158,4 +167,27 @@ _To access the machine (aka droplet in our case) that the server and web-portal 
 7. `cd ~/.ssh && chmod 600 id_rsa && chmod 644 id_rsa.pub` to go to the `.ssh` directory and set the correct file permissions for the two keys that were just generated (only necessary if you are moving backed up keys into Ubuntu.  These permissions should be set correctly if you generated them with `ssh-keygen`.
 8. `cp ~/.ssh/id_rsa* <WINDOWS SSH DIRECTORY from step 15>` to backup your existing keys to your Windows file system so that you save yourself some trouble.
 9. `cat ~/.ssh/id_rsa.pub` to print out the public key to the terminal app.  You will need to put this into github if you wish to use ssh (instead of https) for git interactions with github (pushing changes, getting changes, etc).  You will need to put this on the host machine if you want to ssh into that machine, which is what we're trying to do now.
+</details>
+
+
+<details>
+  <summary><b><a name="install-a-diffing-application-for-merge-conflicts"></a>Install Meld for merge conflicts</b></summary>
+
+\
+Merge conflicts are much easier to resolve with GUI tools, so let's install one that is made for all OSes called Meld.
+
+1. Go to the [Meld website](https://meldmerge.org/)
+2. Scroll down, download, and install the application for your OS.\
+_If you have a WSL setup, install Meld for Windows, **not** linux._
+3. Now let's setup your WSL instance so when git hits a merge conflict, it will launch Meld automatically:
+  1. In WSL: `git config --global -e` to edit your git config.
+  2. Copy/paste the following into the bottom of the file (remember you can use `ctrl+shift+v` to paste when using the default terminal app):
+```
+[merge]
+        tool = meld
+[diff]
+        tool = meld
+[mergetool "meld"]
+        path = /mnt/c/Program\ Files\ \(x86\)/Meld/Meld.exe
+```
 </details>

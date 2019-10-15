@@ -32,6 +32,8 @@ This setup will provide the bare bones of what is required to update the game wi
 
 8. [Install Meld](#install-a-diffing-application-for-merge-conflicts) to deal with merge conflicts.
 
+9. [Install borg](#install-borg-for-backups) to take full backups.
+
 ## macOS
 TBD
 
@@ -209,4 +211,23 @@ _If you have a WSL setup, install Meld for Windows, **not** linux._
     cmd = meld \"$LOCAL\" \"$REMOTE\" --label \"DIFF (ORIGINAL MY)\"
     trustExitCode = false
 ```
+</details>
+
+
+<details>
+  <summary><b><a name="install-borg-for-backups"></a>Install borg for backups</b></summary>
+
+\
+There are a few things that could be used for backups, a cloud sync service like Google Drive or Dropbox, but these aren't really designed for our purposes and so automating backups to these kinds of services causes a lot of friction, effort, and sub-optimal results for our needs.  We really just want something that is space efficient and allows us to jump back in time if something goes wrong.
+
+We could use rsync to create backups and then upload them somewhere like Google Drive, but there are a few [disadvantages](https://jstaf.github.io/2018/03/12/backups-with-borg-rsync.html).  It's pretty simple and would make for a great candidate to take backups and then sync them to a cloud provider like Google Drive or Dropbox if only rsync backups didn't chew up so much space.
+
+So we're going to use borg backup.  Vaguely like git, borg works with repositories.  Inside the repositories, instead of storing the files directly, like git, it stores snapshots (what it calls archives).  This keeps everything very efficient.  And a few helper commands will be installed and provided to do the key things non-coder admin really need to do to make using it easier and faster.
+
+We'll be hosting/storing these backups on a new service called borgbase to host our repository (like the equivalent of github which we use for code).  While this service makes hosting borg repos easier, it might not be around forever, so we might end up duplicating backups to a more user friendly cloud service as a backup in the long run.
+
+This backup will be taking a backup of anything important for the configuration of the machine (droplet) so that rolling back to an earlier time will be fast and not require us to set up Ares on the machine if there's a bad OS update or the droplet gets destroyed.  Although taking a snapshot of (almost) the entire machine, including the code which we already have on Github, is doubling up on how we backup things, this will provide a simpler way of rolling back that does not require manipulating the git repositories, which will be good in a real pickle and some helper commands provided for non-coding admin, will help them get the server back up and running quickly if a coder isn't available.  This will rollback all data on the machine when it comes to Ares and host machine configuration (including scene logs, etc).  It should be considered the nuclear option, because a lot of the time, things can be resolved without losing any data, even in the case of a bad update.
+
+Forks have an additional things to consider, but this will be covered in the more comprehensive [backups](#backups) documentation.
+
 </details>

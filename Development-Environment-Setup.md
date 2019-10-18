@@ -230,4 +230,14 @@ This backup will be taking a backup of anything important for the configuration 
 
 Forks have an additional things to consider, but this will be covered in the more comprehensive [backups](#backups) documentation.
 
+_if you want to install multiple things at once with brew, you can use the following command pattern `brew install <app> <app2> <app3> ...` but sometimes brew installed apps have instructions after you install them, so I like to do them one by one_
+1. `brew install pyenv` - python 2.7 comes on most machines by default, but it's not a good idea to uninstall it.  pyenv will help manage multiple python installations safely.
+2. pyenv needs to be able to see zlib headers where homebrew installed them to install python:
+```
+export LDFLAGS="-L/usr/local/opt/zlib/lib"
+export CPPFLAGS="-I/usr/local/opt/zlib/include"
+```
+3. `sudo /home/linuxbrew/.linuxbrew/bin/pyenv install 3.7.4` - install python 3.7.4 (latest 3.7 version at this time).
+3. `
+
 </details>

@@ -1,6 +1,14 @@
 # Overview
 
-In order to update Ares, we need to pull the changes down from the official `upstream` repositories into our forked repositories.  Later, when the upgrade is kicked off from the web portal, Ares will pull down the new code from our forked repositories, and we will need to restart the server.  The only thing that differs from a normal upgrade is that in a non-forked upgrade, Ares can expect there to be conflicts (aka merge conflicts) when it merges the upstream code with the existing code on the server, so it does everything automatically straight from the upstream repositories.  In a forked upgrade, the upgrade pulls from our fork, so we update that manually first.
+In order to update Ares, we need to pull the changes down from the official `upstream` repositories into our forked repositories.  Later, when the upgrade is kicked off from the web portal, Ares will pull down the new code from our forked repositories on Github to the host machine, and we will need to restart the server.  The only thing that differs from a normal upgrade is that in a non-forked upgrade, Ares can expect there to **not be any** conflicts between the code in the host's local repository and the upgraded code being merged into it (aka merge conflicts).  This allows it to run the git commands without worrying about getting stopped, pull down changes directly from the upstream repositories, and therefore allow it to be done automatically.  In a forked upgrade, we update the fork on our local machines (for safety), test it locally, then push up the changes to the fork on Github.  Then, when the upgrade is run, it will pull those changes from Github down onto the host machine.  You can think of a fork as simply adding an extra buffer or link in the chain.
+
+_Regular code upgrade path_
+
+`Github aresmush repo -> host machine aresmush repo`
+
+_Fork code upgrade path_
+
+`Github aresmush repo -> local (my) machine aresmush repo --push-to--> Github lacunae-fork aresmush repo --kick-off-upgrade--> host machine lacunae-fork aresmush repo` 
 
 ----
 

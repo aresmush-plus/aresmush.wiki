@@ -20,23 +20,25 @@ Below we detail how to do this step by step.
 
 2. At the command line prompt, `cd ~/windows_home/lacunae/aresmush`
 
-3. `git pull upstream master` will fetch upstream changes from the upstream master and attempt to merge them into our master branch.
+3. `git fetch -t upstream` to update your tags locally so we can target a release vs just getting the latest code (which may contain errors or unfinished features).  Tags are kind of like bookmarks in the change/commit history and Ares repos uses tags to mark the point in time that is a release, naming each tag by its version number.
 
-4. If there's no merge conflict, it will do a fast-forward merge and will pop you into a command line text editor called `vim` to edit the commit message.  Press `i` to get into _insert_ mode in `vim`.  This is like a way to edit like you can in `nano`.\
+4. `git pull upstream master` will fetch upstream changes from the upstream master and attempt to merge them into our master branch.
+
+5. If there's no merge conflict, it will do a fast-forward merge and will pop you into a command line text editor called `vim` to edit the commit message.  Press `i` to get into _insert_ mode in `vim`.  This is like a way to edit like you can in `nano`.\
 \
 I always add into the body of these commit messages something like, "Upgrade to Ares v64" for context in case the merge goes bad, the release is bad, or what have you.  It makes it easier to tell what you should undo/rollback.
 
-5. Press `esc` to get out of _insert_ mode so that you can give `vim` commands.
+6. Press `esc` to get out of _insert_ mode so that you can give `vim` commands.
 
-6. To save and commit the change from `vim` type `:wq` (`:w` saves, `:q` quits, and `vim` allows you to combine commands together to do things quickly.)
+7. To save and commit the change from `vim` type `:wq` (`:w` saves, `:q` quits, and `vim` allows you to combine commands together to do things quickly.)
 
-7. Now, let's push up these changes to github, so that when when we kick off the upgrade from the web-portal, Ares can pull down the changes to the host machine: `git push`\
+8. Now, let's push up these changes to github, so that when when we kick off the upgrade from the web-portal, Ares can pull down the changes to the host machine: `git push`\
 \
 _you will probably have to authenticate the push and github.com will check to see if you have the right permissions to push changes to our repos.  You won't initially have this, but don't sweat it, it only takes Monkey a second to give it to you and that never has to be done again\
 \
 Also, if you don't want to have to enter in your password over and over again each time you push, you can setup the Git Credential Manager._
 
-8. Finally, do steps 3-7 for the web-portal, but first travel to your local git repository/clone by typing `cd ~/windows_home/lacunae/ares-webportal`
+9. Finally, do steps 3-8 for the web-portal, but first travel to your local git repository/clone by typing `cd ~/windows_home/lacunae/ares-webportal`
 
 # Resolving Merge Conflicts
 

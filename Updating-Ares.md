@@ -36,7 +36,7 @@ I always add into the body of these commit messages something like, "Upgrade to 
 \
 _you will probably have to authenticate the push and github.com will check to see if you have the right permissions to push changes to our repos.  You won't initially have this, but don't sweat it, it only takes Monkey a second to give it to you and that never has to be done again\
 \
-Also, if you don't want to have to enter in your password over and over again each time you push, you can setup the Git Credential Manager._
+Also, if you don't want to have to enter in your password over and over again each time you push, you can [setup the Git Credential Manager]()._
 
 9. Finally, do steps 3-8 for the web-portal, but first travel to your local git repository/clone by typing `cd ~/windows_home/lacunae/ares-webportal`
 

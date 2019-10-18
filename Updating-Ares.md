@@ -18,7 +18,7 @@ Below we detail how to do this step by step.
 ## Steps
 1. Open your Ubunutu terminal by searching for `Ubuntu` from your start menu.
 
-2. At the command line prompt, `cd ~/lacunae/aresmush`
+2. At the command line prompt, `cd ~/windows_home/lacunae/aresmush`
 
 3. `git pull upstream master` will fetch upstream changes from the upstream master and attempt to merge them into our master branch.
 
@@ -36,7 +36,7 @@ _you will probably have to authenticate the push and github.com will check to se
 \
 Also, if you don't want to have to enter in your password over and over again each time you push, you can setup the Git Credential Manager._
 
-8. Finally, do steps 3-7 for the web-portal, but first travel to your local git repository/clone by typing `cd ~/ares-webportal`
+8. Finally, do steps 3-7 for the web-portal, but first travel to your local git repository/clone by typing `cd ~/windows_home/lacunae/ares-webportal`
 
 # Resolving Merge Conflicts
 
